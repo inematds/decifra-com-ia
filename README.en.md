@@ -22,7 +22,7 @@ Complete guide (landing page and nontechnical walkthrough) — **https://inematd
 Open Claude Code or Codex in a folder of your own and paste the following:
 
 ```text
-Read the repository at https://github.com/inematds/decifra-com-ia (the README, CHECKLIST.md, and decifra.py). Explain in plain language what it does and what it doesn't do. Don't install or change anything until I say yes. Once I say yes, download the kit into a folder of mine, run the tests, and show me that they passed. Then run the demo and explain the report. Next, ask me for a short message of about five sentences, encrypt it with the kit, decrypt it, and show me how many letters were correct and how many runs returned the same text. Finally, use CHECKLIST.md with me the next time I ask you to read a difficult document. Show me where each answer came from and how I can verify it.
+Read the repository at https://github.com/inematds/decifra-com-ia (the README, CHECKLIST.md, and decifra.py). Explain in plain language what it does and what it doesn't do. Don't install or change anything until I say yes. Once I say yes, download the kit into a folder of mine, run the tests, and show me that they passed. Then run the demo and explain the report. Next, ask me for a short message in Portuguese of about five sentences (the kit only includes the Portuguese table), encrypt it with the kit, decrypt it, and show me how many letters were correct and how many runs returned the same text. Finally, use CHECKLIST.md with me the next time I ask you to read a difficult document. Show me where each answer came from and how I can verify it.
 ```
 
 ## What it doesn’t do
@@ -63,9 +63,9 @@ python3 decifra.py decifrar cifra.txt --passos 100000 --rodadas 6 --json
 The ciphertext file is plain text. Its tokens (numbers, letters, or symbols) are separated by spaces or line breaks.
 With `--simples`, every token maps to a different letter (simple substitution). With the default settings, several tokens can map to the same letter (homophonic substitution, as in the 1809 letter).
 
-Actual output using the example in `exemplos/` (347 symbols, 2 numbers for common letters):
-
 The program prints its report in Portuguese: ESTÁVEL = STABLE, PARCIAL = PARTIAL, INSTÁVEL = UNSTABLE. The kit ships only the Portuguese table, so the practice message must be in Portuguese (see "Using another language" to build a table for yours).
+
+Actual output using the example in `exemplos/` (347 symbols, 2 numbers for common letters):
 
 ```text
 Leitura mais provável:

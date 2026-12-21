@@ -22,7 +22,7 @@ Guía completa (página de presentación y pasos fáciles de seguir, sin tecnici
 Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente:
 
 ```text
-Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHECKLIST.md y el decifra.py). Explícame en palabras sencillas qué hace y qué no hace. No instales ni cambies nada hasta que te dé permiso. Cuando te lo dé, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego ejecuta la demostración y explícame el informe. Después, pídeme un mensaje de unas cinco frases, cífralo con el kit, vuelve a descifrarlo y muéstrame cuántas letras acertó el programa y cuántas rondas llegaron al mismo texto. Por último, usa el CHECKLIST.md conmigo la próxima vez que te pida leer un documento difícil: muéstrame de dónde salió cada respuesta y cómo puedo verificarla.
+Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHECKLIST.md y el decifra.py). Explícame en palabras sencillas qué hace y qué no hace. No instales ni cambies nada hasta que te dé permiso. Cuando te lo dé, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego ejecuta la demostración y explícame el informe. Después, pídeme un mensaje en portugués de unas cinco frases (el kit solo trae la tabla del portugués), cífralo con el kit, vuelve a descifrarlo y muéstrame cuántas letras acertó el programa y cuántas rondas llegaron al mismo texto. Por último, usa el CHECKLIST.md conmigo la próxima vez que te pida leer un documento difícil: muéstrame de dónde salió cada respuesta y cómo puedo verificarla.
 ```
 
 ## Qué queda fuera del alcance del kit
@@ -62,9 +62,9 @@ python3 decifra.py decifrar cifra.txt --passos 100000 --rodadas 6 --json
 
 El archivo cifrado es un archivo de texto con signos (números, letras o símbolos) separados por espacios o saltos de línea. La opción `--simples` trata cada signo como una letra distinta (cifrado simple). Si omites esa opción, varios signos pueden representar la misma letra (cifrado homofónico, como el de 1809).
 
-Esta es la salida real del ejemplo de la carpeta `exemplos/` (347 signos, 2 números para las letras más comunes):
-
 El programa muestra el informe en portugués: ESTÁVEL = estable, PARCIAL = parcial, INSTÁVEL = inestable. El kit trae solo la tabla del portugués, así que el mensaje de práctica debe estar en portugués (ver "Otro idioma" para crear la tabla del tuyo).
+
+Esta es la salida real del ejemplo de la carpeta `exemplos/` (347 signos, 2 números para las letras más comunes):
 
 ```text
 Leitura mais provável:

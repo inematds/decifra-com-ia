@@ -27,7 +27,7 @@ Guia completo (landing + passo a passo, sem nada técnico): **https://inematds.g
 Abra o Claude Code ou o Codex numa pasta sua e cole:
 
 ```text
-Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHECKLIST.md e o decifra.py). Me explique em linguagem simples o que ele faz e o que não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois rode a demonstração e me explique o relatório. Em seguida, me peça um recado de umas cinco frases, cifre com o kit, decifre de volta e me mostre quantas letras acertou e quantas rodadas chegaram no mesmo texto. Por fim, use o CHECKLIST.md comigo na próxima vez que eu pedir para você ler um documento difícil: me mostre de onde veio cada resposta e como eu confiro.
+Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHECKLIST.md e o decifra.py). Me explique em linguagem simples o que ele faz e o que não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois rode a demonstração e me explique o relatório. Em seguida, me peça um recado em português de umas cinco frases (o kit só traz a tabela do português), cifre com o kit, decifre de volta e me mostre quantas letras acertou e quantas rodadas chegaram no mesmo texto. Por fim, use o CHECKLIST.md comigo na próxima vez que eu pedir para você ler um documento difícil: me mostre de onde veio cada resposta e como eu confiro.
 ```
 
 ## O que ele não faz
