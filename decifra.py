@@ -294,6 +294,8 @@ def _relatorio(res, original=None):
     if res["situacao"] == "estavel":
         linhas.append("Leitura ESTÁVEL: rodadas que começaram de pontos diferentes chegaram no mesmo texto. "
                       "Ainda assim, confira o sentido.")
+    elif res["situacao"] == "parcial" and res.get("texto_curto") and res["rodadas_no_mesmo_texto"] * 2 > res["rodadas"]:
+        linhas.append("Leitura PARCIAL: as rodadas concordaram, mas o texto é curto demais para garantir a leitura.")
     elif res["situacao"] == "parcial":
         linhas.append("Leitura PARCIAL: as rodadas não fecham numa leitura confiável. Use mais texto, rode com "
                       "mais passos (--passos) ou dê letras que você já sabe (--chave).")
