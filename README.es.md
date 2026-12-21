@@ -22,7 +22,7 @@ Guía completa (página de presentación y pasos fáciles de seguir, sin tecnici
 Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente:
 
 ```text
-Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHECKLIST.md y el decifra.py). Explícame en palabras sencillas qué hace y qué no hace. No instales ni cambies nada hasta que te dé permiso. Cuando te lo dé, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego ejecuta la demostración y explícame el informe. Después, pídeme un mensaje en portugués de unas cinco frases (el kit solo trae la tabla del portugués), cífralo con el kit, vuelve a descifrarlo y muéstrame cuántas letras acertó el programa y cuántas rondas llegaron al mismo texto. Por último, usa el CHECKLIST.md conmigo la próxima vez que te pida leer un documento difícil: muéstrame de dónde salió cada respuesta y cómo puedo verificarla.
+Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHECKLIST.md y el decifra.py). Explícame en palabras sencillas qué hace y qué no hace. No instales ni cambies nada hasta que te dé permiso. Cuando te lo dé, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego ejecuta la demostración y explícame el informe. Después, pídeme un mensaje en portugués de unas ocho a diez frases, con al menos 300 letras (el kit solo trae la tabla del portugués), cífralo con el kit, vuelve a descifrarlo y muéstrame cuántas letras acertó el programa y cuántas rondas llegaron al mismo texto. Por último, usa el CHECKLIST.md conmigo la próxima vez que te pida leer un documento difícil: muéstrame de dónde salió cada respuesta y cómo puedo verificarla.
 ```
 
 ## Qué queda fuera del alcance del kit
@@ -31,7 +31,7 @@ Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHE
 - La identificación de signos que representan una palabra completa (la carta tenía 29 de ese tipo).
 - El acceso a contraseñas, celulares o archivos protegidos. El kit trabaja con cifrados por sustitución como los de las cartas antiguas y los pasatiempos.
 - Una lectura garantizada. El kit muestra la más probable e indica si coinciden varias rondas independientes. A ti te toca verificar que el texto tenga sentido.
-- Una lectura confiable con poco texto (menos de unos 300 signos). En esos casos, la lectura suele fallar y el kit te avisa.
+- Una lectura confiable con poco texto: con menos de 300 signos nunca dice ESTABLE (ESTÁVEL), porque las rondas pueden coincidir en una lectura equivocada (medido: 233 signos, 45% de acierto).
 
 ---
 
@@ -79,7 +79,7 @@ Fíjate en «igrema» en lugar de «igreja» y en «asenida» en lugar de «aven
 
 | Estado | Cuándo aparece |
 |---|---|
-| ESTÁVEL | la mayoría de las rondas (al menos 2) llegó al mismo texto (95% de las letras coinciden) |
+| ESTÁVEL | más de la mitad de las rondas (3 de 4) llegó al mismo texto (95% de las letras coinciden) y el texto tiene 300 signos o más |
 | PARCIAL | alguna ronda coincide en un 70% o más |
 | INSTÁVEL | cada ronda produjo un texto diferente por falta de texto, por otro tipo de cifrado o por tratarse de otro idioma |
 
@@ -106,7 +106,7 @@ Este comando sobrescribe `dados/quadgramas-pt.json`. Guarda una copia antes de e
 python3 -m unittest discover -s tests -v
 ```
 
-Las 11 pruebas (~50 s) cubren la normalización, la reconstrucción del texto con la clave, el uso de más signos que letras, el cifrado simple (≥95% de aciertos), el cifrado homofónico con más de 26 signos (≥90%), la conservación de las letras fijadas, el aviso cuando el texto es corto, la coincidencia entre rondas con distintas semillas, las claves inválidas y válidas, y la demostración.
+Las 12 pruebas (~55 s) cubren la normalización, la reconstrucción del texto con la clave, el uso de más signos que letras, el cifrado simple (≥95% de aciertos), el cifrado homofónico con más de 26 signos (≥90%), la conservación de las letras fijadas, el aviso cuando el texto es corto (que nunca sale ESTABLE), la coincidencia entre rondas con distintas semillas, las claves inválidas y válidas, y la demostración.
 
 ### Archivos
 

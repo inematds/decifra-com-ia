@@ -26,6 +26,8 @@ from pathlib import Path
 
 ALFABETO = "abcdefghijklmnopqrstuvwxyz"
 TABELA = Path(__file__).resolve().parent / "dados" / "quadgramas-pt.json"
+# Abaixo disso, rodadas que concordam não bastam: a leitura nunca sai ESTÁVEL.
+MINIMO_SINAIS = 300
 
 # Frequência aproximada das letras no português (%), usada só para sortear o palpite inicial
 # e para dar mais sinais às letras comuns na demonstração.
@@ -230,8 +232,10 @@ def conferir(sinais, pontuador, fixos=None, rodadas=4, passos=40000, semente=1, 
         iguais = sum(1 for x, y in zip(texto, outro) if x == y)
         concord.append(iguais / max(1, len(texto)))
     iguais_ao_melhor = 1 + sum(1 for c in concord if c >= 0.95)
-    if rodadas > 1 and iguais_ao_melhor >= max(2, (rodadas + 1) // 2):
-        situacao = "estavel"
+    curto = len(sinais) < MINIMO_SINAIS
+    if rodadas > 1 and iguais_ao_melhor >= max(2, rodadas // 2 + 1):
+        # texto curto: rodadas podem concordar num texto errado (medido: 233 sinais, 45% certo)
+        situacao = "parcial" if curto else "estavel"
     elif any(c >= 0.7 for c in concord):
         situacao = "parcial"
     else:
@@ -244,6 +248,8 @@ def conferir(sinais, pontuador, fixos=None, rodadas=4, passos=40000, semente=1, 
         "rodadas_no_mesmo_texto": iguais_ao_melhor,
         "concordancia": [round(c, 3) for c in concord],
         "situacao": situacao,
+        "sinais": len(sinais),
+        "texto_curto": curto,
     }
 
 
@@ -282,12 +288,15 @@ def _relatorio(res, original=None):
     linhas = ["Leitura mais provável:", _blocos(res["texto"]), ""]
     linhas.append(f"Rodadas independentes: {res['rodadas']} · chegaram no mesmo texto: "
                   f"{res['rodadas_no_mesmo_texto']} de {res['rodadas']}")
+    if res.get("texto_curto"):
+        linhas.append(f"Texto curto ({res['sinais']} sinais, menos de {MINIMO_SINAIS}): mesmo com rodadas iguais, "
+                      "a leitura pode estar errada. Use um texto maior ou dê letras que você já sabe (--chave).")
     if res["situacao"] == "estavel":
         linhas.append("Leitura ESTÁVEL: rodadas que começaram de pontos diferentes chegaram no mesmo texto. "
                       "Ainda assim, confira o sentido.")
     elif res["situacao"] == "parcial":
-        linhas.append("Leitura PARCIAL: só parte das letras bate entre as rodadas. Rode com mais passos "
-                      "(--passos) ou dê letras que você já sabe (--chave).")
+        linhas.append("Leitura PARCIAL: as rodadas não fecham numa leitura confiável. Use mais texto, rode com "
+                      "mais passos (--passos) ou dê letras que você já sabe (--chave).")
     else:
         linhas.append("Leitura INSTÁVEL: cada rodada leu uma coisa. Texto curto demais, cifra de outro tipo "
                       "ou outra língua.")
@@ -300,7 +309,8 @@ DEMO = (
     "A reuniao com o fornecedor ficou para quinta feira as dez horas. Leve o contrato impresso, "
     "a planilha dos pedidos atrasados e a lista das notas que ainda nao chegaram. Se ele pedir um "
     "desconto maior, diga que so fechamos depois de ver o novo prazo de entrega por escrito. "
-    "Avise o financeiro antes de sair e mande uma mensagem quando terminar a conversa."
+    "Avise o financeiro antes de sair e mande uma mensagem quando terminar a conversa. "
+    "Na sexta, a gente revisa tudo junto e decide se vale renovar com ele por mais um ano."
 )
 
 
@@ -347,9 +357,6 @@ def main(argv=None):
         return 0
 
     sinais = _le_sinais(a.arquivo)
-    if len(sinais) < 300:
-        print(f"Aviso: só {len(sinais)} sinais. Abaixo de uns 300 a leitura costuma falhar, ainda mais com "
-              "vários sinais por letra. Confira o relatório.", file=sys.stderr)
     res = conferir(sinais, pont, _le_chave(a.chave), a.rodadas, a.passos, a.semente,
                   homofonica=not a.simples)
     if a.json:

@@ -343,7 +343,7 @@
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. Roda no seu computador, sem internet e sem serviço pago.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você só cola um pedido na sua IA (Claude Code ou Codex). Não precisa programar.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Na demonstração, 98% das letras lidas certas, em poucos segundos (medido em 21/12/2026).</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Na demonstração, 99% das letras lidas certas, em poucos segundos (medido em 21/12/2026).</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Folha antiga com fileiras de números que viram letras sob um feixe de luz ciano" height="733" src="assets/hero.jpg" width="1100"/></figure>
@@ -407,14 +407,14 @@
 </article>
 <article class="passo">
 <header><span class="n">3</span><h3>Você escreve um recado e ele vira números</h3></header>
-<div class="quem"><span class="tag">Você</span><p>Escreve umas cinco ou seis frases em português, de assunto qualquer (a tabela que vem no kit é a do português).</p></div>
+<div class="quem"><span class="tag">Você</span><p>Escreve umas oito a dez frases em português, de assunto qualquer: o kit precisa de pelo menos 300 letras, e a tabela que vem nele é a do português.</p></div>
 <div class="quem"><span class="tag prog">O programa</span><p>Troca cada letra por números de dois dígitos. As letras mais comuns ganham vários números, como na carta de 1809.</p></div>
 <p class="porque"><span>Por quê</span> Como você sabe a resposta, dá para medir quantas letras o programa acertou.</p>
 </article>
 <article class="passo">
 <header><span class="n">4</span><h3>O programa decifra em várias rodadas</h3></header>
 <div class="quem"><span class="tag prog">O programa</span><p>Faz tentativa e erro veloz: troca a letra de um sinal, vê se o texto ficou mais parecido com português e repete dezenas de milhares de vezes. Cada rodada começa de um ponto diferente.</p></div>
-<p class="porque"><span>Por quê</span> Uma rodada sozinha pode se enganar. Várias rodadas que chegam ao mesmo texto são uma prova.</p>
+<p class="porque"><span>Por quê</span> Uma rodada sozinha pode se enganar. Várias rodadas que chegam ao mesmo texto são um bom sinal, não uma garantia.</p>
 </article>
 <article class="passo">
 <header><span class="n">5</span><h3>Você lê o relatório e decide</h3></header>
@@ -534,7 +534,7 @@
 <div class="bloco">
 <h3>No kit</h3>
 <p>Na demonstração você conhece o recado, então vê o acerto em porcentagem. Num texto cifrado de verdade, o relatório mostra quantas rodadas independentes chegaram no mesmo texto.</p>
-<p class="medido">Com menos de uns 300 sinais, a leitura costuma falhar, e o kit avisa.</p>
+<p class="medido">Com menos de 300 sinais, o kit nunca diz ESTÁVEL: num texto curto, rodadas podem concordar numa leitura errada.</p>
 </div>
 </div>
 <p class="analogia"><b>Como no dia a dia:</b> a testemunha que conta a mesma história que a câmera de segurança. Uma confirma a outra sem ter combinado.</p>
@@ -579,7 +579,7 @@
 <h3>O kit não promete</h3>
 <ul class="lista">
 <li><div><strong>Ler qualquer cifra.</strong><span>Só cifra de substituição, em português. Cifra de outro tipo dá leitura INSTÁVEL.</span></div></li>
-<li><div><strong>Acertar com pouco texto.</strong><span>Abaixo de uns 300 sinais a leitura costuma falhar, ainda mais com vários sinais por letra.</span></div></li>
+<li><div><strong>Acertar com pouco texto.</strong><span>Abaixo de 300 sinais ele nunca diz ESTÁVEL e avisa no relatório, porque aí as rodadas podem concordar num texto errado.</span></div></li>
 <li><div><strong>Que a leitura está certa.</strong><span>Ele mostra a mais provável e se as rodadas concordam. Conferir o sentido é com você.</span></div></li>
 </ul>
 </div>
@@ -600,7 +600,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHECKLIST.md e o decifra.py). Me explique em linguagem simples o que ele faz e o que não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois rode a demonstração e me explique o relatório. Em seguida, me peça um recado em português de umas cinco frases (o kit só traz a tabela do português), cifre com o kit, decifre de volta e me mostre quantas letras acertou e quantas rodadas chegaram no mesmo texto. Por fim, use o CHECKLIST.md comigo na próxima vez que eu pedir para você ler um documento difícil: me mostre de onde veio cada resposta e como eu confiro.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHECKLIST.md e o decifra.py). Me explique em linguagem simples o que ele faz e o que não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois rode a demonstração e me explique o relatório. Em seguida, me peça um recado em português de umas oito a dez frases, com pelo menos 300 letras (o kit só traz a tabela do português), cifre com o kit, decifre de volta e me mostre quantas letras acertou e quantas rodadas chegaram no mesmo texto. Por fim, use o CHECKLIST.md comigo na próxima vez que eu pedir para você ler um documento difícil: me mostre de onde veio cada resposta e como eu confiro.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -622,10 +622,10 @@
 <p class="kicker">Medido</p>
 <h2>Conferido nos testes do kit</h2>
 <div class="numeros">
-<div class="numero"><b>11 de 11</b><span>testes automáticos passando em 21/12/2026: cifra simples, cifra com mais sinais que letras, letras presas, texto curto que não engana, rodadas que concordam e a demonstração.</span></div>
-<div class="numero"><b>98%</b><span>das letras certas na demonstração: recado de 284 sinais, 22 sinais diferentes, as letras comuns com dois números cada.</span></div>
+<div class="numero"><b>12 de 12</b><span>testes automáticos passando em 21/12/2026: cifra simples, cifra com mais sinais que letras, letras presas, texto curto que não engana nem sai ESTÁVEL, rodadas que concordam e a demonstração.</span></div>
+<div class="numero"><b>99%</b><span>das letras certas na demonstração: recado de 350 sinais, 24 sinais diferentes, as letras comuns com dois números cada.</span></div>
 <div class="numero"><b>100%</b><span>num recado de 563 letras cifrado com 31 sinais diferentes (mais sinais que letras do alfabeto).</span></div>
-<div class="numero"><b>~230</b><span>letras com quatro números por letra comum: aqui a leitura falhou. Por isso o kit avisa quando há pouco texto.</span></div>
+<div class="numero"><b>45%</b><span>de acerto num recado de 233 sinais em que duas de quatro rodadas concordaram. Por isso o kit pede a maioria das rodadas e, abaixo de 300 sinais, nunca diz ESTÁVEL.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Medições num computador Linux, em 21/12/2026. Os testes estão na pasta tests do kit.</p>
 </div></section>

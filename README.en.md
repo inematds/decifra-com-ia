@@ -22,7 +22,7 @@ Complete guide (landing page and nontechnical walkthrough) — **https://inematd
 Open Claude Code or Codex in a folder of your own and paste the following:
 
 ```text
-Read the repository at https://github.com/inematds/decifra-com-ia (the README, CHECKLIST.md, and decifra.py). Explain in plain language what it does and what it doesn't do. Don't install or change anything until I say yes. Once I say yes, download the kit into a folder of mine, run the tests, and show me that they passed. Then run the demo and explain the report. Next, ask me for a short message in Portuguese of about five sentences (the kit only includes the Portuguese table), encrypt it with the kit, decrypt it, and show me how many letters were correct and how many runs returned the same text. Finally, use CHECKLIST.md with me the next time I ask you to read a difficult document. Show me where each answer came from and how I can verify it.
+Read the repository at https://github.com/inematds/decifra-com-ia (the README, CHECKLIST.md, and decifra.py). Explain in plain language what it does and what it doesn't do. Don't install or change anything until I say yes. Once I say yes, download the kit into a folder of mine, run the tests, and show me that they passed. Then run the demo and explain the report. Next, ask me for a message in Portuguese of about eight to ten sentences, at least 300 letters (the kit only includes the Portuguese table), encrypt it with the kit, decrypt it, and show me how many letters were correct and how many runs returned the same text. Finally, use CHECKLIST.md with me the next time I ask you to read a difficult document. Show me where each answer came from and how I can verify it.
 ```
 
 ## What it doesn’t do
@@ -31,7 +31,7 @@ Read the repository at https://github.com/inematds/decifra-com-ia (the README, C
 - It can’t identify symbols that stand for whole words (the letter had 29 of these).
 - It can’t unlock passwords, phones, or protected files. The kit handles substitution ciphers of the kind found in old letters and puzzles.
 - It can’t guarantee a correct reading. It shows the most likely reading and whether independent runs agree. You check whether the result makes sense.
-- With short texts (fewer than about 300 symbols), deciphering usually fails, and the kit warns you.
+- With short texts (fewer than 300 symbols) it never says STABLE (ESTÁVEL): runs can agree on a wrong reading (measured: 233 symbols, 45% correct).
 
 ---
 
@@ -80,7 +80,7 @@ Notice “igrema” where the text should read “igreja” and “asenida” wh
 
 | Status | When it applies |
 |---|---|
-| STABLE | Most runs (at least 2) reached the same text (95% of letters match) |
+| STABLE | More than half the runs (3 of 4) reached the same text (95% of letters match) and the text has 300 symbols or more |
 | PARTIAL | At least one run agrees at 70% or more |
 | UNSTABLE | The runs produced different readings because the text may be too short, use a different kind of cipher, or be in another language |
 
@@ -107,7 +107,7 @@ This overwrites `dados/quadgramas-pt.json`, so keep a copy first. The letter fre
 python3 -m unittest discover -s tests -v
 ```
 
-The 11 tests (~50 s) cover normalization, reconstructing text from the key, handling more symbols than letters, simple substitution (≥95% accuracy), homophonic substitution with more than 26 symbols (≥90%), keeping fixed letters in place, flagging short text, agreement between runs with different seeds, invalid and valid keys, and the demo.
+The 12 tests (~55 s) cover normalization, reconstructing text from the key, handling more symbols than letters, simple substitution (≥95% accuracy), homophonic substitution with more than 26 symbols (≥90%), keeping fixed letters in place, flagging short text and never calling it STABLE, agreement between runs with different seeds, invalid and valid keys, and the demo.
 
 ### Files
 

@@ -73,6 +73,15 @@ class TestDecifrar(unittest.TestCase):
         res = D.conferir(sinais, self.p, rodadas=4, passos=5000, semente=1)
         self.assertLess(D.acerto(res["texto"], "Leve o pao."), 0.9)
 
+    def test_texto_curto_nunca_sai_estavel(self):
+        # regressão: com 233 sinais, 2 rodadas de 4 concordavam num texto 45% certo e saía ESTÁVEL
+        curto = TEXTO[:TEXTO.index("No ")]
+        sinais, _ = D.cifrar(curto, homofonos=2, semente=11)
+        self.assertLess(len(sinais), D.MINIMO_SINAIS)
+        res = D.conferir(sinais, self.p, rodadas=4, passos=40000, semente=1)
+        self.assertNotEqual(res["situacao"], "estavel")
+        self.assertTrue(res["texto_curto"])
+
     def test_rodadas_diferentes_chegam_no_mesmo_texto(self):
         sinais, _ = D.cifrar(TEXTO, homofonos=2, semente=11)
         a = D.conferir(sinais, self.p, rodadas=2, passos=40000, semente=1)

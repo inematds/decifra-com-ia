@@ -27,7 +27,7 @@ Guia completo (landing + passo a passo, sem nada técnico): **https://inematds.g
 Abra o Claude Code ou o Codex numa pasta sua e cole:
 
 ```text
-Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHECKLIST.md e o decifra.py). Me explique em linguagem simples o que ele faz e o que não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois rode a demonstração e me explique o relatório. Em seguida, me peça um recado em português de umas cinco frases (o kit só traz a tabela do português), cifre com o kit, decifre de volta e me mostre quantas letras acertou e quantas rodadas chegaram no mesmo texto. Por fim, use o CHECKLIST.md comigo na próxima vez que eu pedir para você ler um documento difícil: me mostre de onde veio cada resposta e como eu confiro.
+Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHECKLIST.md e o decifra.py). Me explique em linguagem simples o que ele faz e o que não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois rode a demonstração e me explique o relatório. Em seguida, me peça um recado em português de umas oito a dez frases, com pelo menos 300 letras (o kit só traz a tabela do português), cifre com o kit, decifre de volta e me mostre quantas letras acertou e quantas rodadas chegaram no mesmo texto. Por fim, use o CHECKLIST.md comigo na próxima vez que eu pedir para você ler um documento difícil: me mostre de onde veio cada resposta e como eu confiro.
 ```
 
 ## O que ele não faz
@@ -37,7 +37,7 @@ Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHEC
 - Não abre senha, celular nem arquivo protegido: a criptografia de hoje é outra coisa. O kit trata de cifras de
   substituição, do tipo das cartas antigas e dos passatempos.
 - Não garante a leitura: mostra a mais provável e se rodadas independentes concordam. Conferir o sentido é com você.
-- Com pouco texto (menos de uns 300 sinais) a leitura costuma falhar, e o kit avisa.
+- Com pouco texto (menos de 300 sinais) ele nunca diz ESTÁVEL: rodadas podem concordar numa leitura errada (medido: 233 sinais, 45% certo).
 
 ---
 
@@ -86,7 +86,7 @@ raras trocadas. É a lição do kit: conferir o sentido. Com `--chave` para os s
 
 | Situação | Quando |
 |---|---|
-| ESTÁVEL | a maioria das rodadas (no mínimo 2) chegou no mesmo texto (95% das letras iguais) |
+| ESTÁVEL | mais da metade das rodadas (3 de 4) chegou no mesmo texto (95% das letras iguais) e o texto tem 300 sinais ou mais |
 | PARCIAL | alguma rodada concorda em 70% ou mais |
 | INSTÁVEL | cada rodada leu uma coisa: pouco texto, outro tipo de cifra ou outra língua |
 
@@ -118,8 +118,8 @@ Isso sobrescreve `dados/quadgramas-pt.json`; guarde uma cópia antes. A frequên
 python3 -m unittest discover -s tests -v
 ```
 
-11 testes (~50 s): normalização, a chave reconstrói o texto, mais sinais que letras, cifra simples (≥95% de acerto),
-cifra homofônica com mais de 26 sinais (≥90%), letras presas ficam presas, texto curto não engana, rodadas com
+12 testes (~55 s): normalização, a chave reconstrói o texto, mais sinais que letras, cifra simples (≥95% de acerto),
+cifra homofônica com mais de 26 sinais (≥90%), letras presas ficam presas, texto curto não engana nem sai ESTÁVEL, rodadas com
 sementes diferentes concordam, chave inválida/válida e a demonstração.
 
 ### Arquivos
