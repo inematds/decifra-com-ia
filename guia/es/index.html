@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decifra com IA — prueba en tu computadora el método que descifró la carta de Napoleón</title>
+<meta name="description" content="Una carta cifrada de 1809 pasó 217 años sin que nadie pudiera leerla. Descubre cómo se descifró, prueba el método con un mensaje tuyo y aprende a verificar la respuesta de la IA. Gratis.">
+<meta property="og:title" content="Decifra com IA: la carta de Napoleón y el método que la descifró">
+<meta property="og:description" content="Prueba en tu computadora el método que descifró la carta de 1809 y aprende a verificar la respuesta de la IA. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/decifra-com-ia/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/decifra-com-ia/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/decifra-com-ia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/decifra-com-ia/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.dc-lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:6px 0 8px}
+.dc-fila{display:flex;flex-wrap:wrap;gap:6px}
+.dc-c{display:flex;flex-direction:column;align-items:center;min-width:34px;border:1px solid var(--line);border-radius:8px;padding:4px 2px;background:var(--card)}
+.dc-c b{font:700 .9rem "JetBrains Mono",monospace;color:var(--txt)}
+.dc-c i{font:700 1rem "JetBrains Mono",monospace;font-style:normal;color:var(--mut)}
+.dc-c i.dc-k{color:transparent}
+.dc-c i.dc-k.on{color:var(--amb)}
+.dc-nota{margin:10px 0 0;font-size:.9rem;color:var(--mut);opacity:0;transition:opacity .4s}
+.dc-nota.on{opacity:1}
+.dc-ok.on{color:var(--txt)}
+.dc-fim{margin-top:10px;opacity:0;transition:opacity .4s}
+.dc-fim.on{opacity:1}
+.dc-fim span{min-width:22px;text-align:center;font:700 1.05rem "JetBrains Mono",monospace;border-bottom:2px solid var(--line);color:var(--txt)}
+.dc-fim span.dc-p{color:var(--amb);border-color:var(--amb)}
+.dc-t{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);opacity:.25;transition:opacity .4s}
+.dc-t.on{opacity:1}
+.dc-t .dc-n{font:600 .75rem Sora,sans-serif;color:var(--mut)}
+.dc-t code{font:700 1rem "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--txt)}
+.dc-t .dc-bar{grid-column:2;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.dc-t .dc-bar span{display:block;height:100%;background:var(--amb);border-radius:999px;transform-origin:left;transform:scaleX(0);transition:transform .6s}
+.dc-t.on .dc-bar span{transform:scaleX(1)}
+.dc-rods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dc-r{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);opacity:.25;transition:opacity .4s}
+.dc-r.on{opacity:1}
+.dc-r b{display:block;font:600 .75rem Sora,sans-serif;color:var(--mut)}
+.dc-r code{display:block;font:700 .95rem "JetBrains Mono",monospace;color:var(--txt);margin:4px 0}
+.dc-r em{font:700 .72rem Sora,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.06em}
+.dc-r .dc-sim{color:var(--amb)}
+.dc-r .dc-nao{color:var(--mut)}
+.dc-r.dc-x code{text-decoration:line-through;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.dc-nota,.dc-fim,.dc-t,.dc-r,.dc-t .dc-bar span{transition:none}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🔐 Decifra com IA</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 ideas</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Decifra com IA</span> <span class="esp">El método que descifró la carta secreta de Napoleón</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">La carta esperó 217 años.</span> <span class="l">La IA tardó seis horas.</span> <span class="l">Pruébalo en casa.</span></span>
+</h1>
+<p class="lead">Una carta cifrada del ejército de Napoleón, de 1809, pasó 217 años sin que nadie la leyera. Un ingeniero que nunca había descifrado un código la leyó con ayuda de la IA en unas seis horas y verificó cada número. Con Decifra com IA puedes probar el método gratis en tu computadora con un mensaje de práctica.</p>
+</div>
+<figure class="f2"><img alt="Banner de Decifra com IA: un haz de luz cruza una hoja antigua llena de números y revela letras" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver el método en 3 ideas</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y abierto. Funciona en tu computadora, sin internet ni servicios de pago.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Solo pega una instrucción en tu IA (Claude Code o Codex). No necesitas programar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En la demostración, la IA leyó bien el 98% de las letras en pocos segundos (medición del 21 de diciembre de 2026).</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Hoja antigua con filas de números que se convierten en letras bajo un haz de luz cian" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres entender cómo la IA leyó una carta que nadie pudo leer durante 217 años y aprender a verificar su respuesta antes de creerla.</strong> Este kit gratuito incluye tres cosas:</p>
+<ul class="tres-j">
+<li>el descifrador: escribes un mensaje, se convierte en números y el programa recupera las letras originales.</li>
+<li>el informe de verificación: reúne varios intentos independientes e indica si la lectura es confiable o dudosa.</li>
+<li>la instrucción y la lista de verificación para aplicar la misma lección cuando uses la IA: hacer la pregunta adecuada y verificar la respuesta.</li>
+</ul>
+<p class="mut">El kit recibe los signos como texto. No lee la carta de 1809 ni fotos de documentos. Te muestra cómo funciona el método con un mensaje tuyo.</p>
+<h2 style="margin-top:44px">Qué es un cifrado por sustitución</h2>
+<p class="sub">Consiste en cambiar cada letra por un signo, como un número o un símbolo. En la carta de 1809, una misma letra podía tener varios signos distintos. Eso dificultaba la lectura a quien intentaba descifrarla contando cuántas veces aparecía cada signo. Para leer la carta, hay que descubrir qué letra representa cada signo.</p>
+
+<p class="analogia"><b>Como en el día a día:</b> imagina un candado de bicicleta con una combinación de letras. En vez de probar una combinación a la vez, el programa prueba miles por segundo y se queda con la que forma palabras de verdad.</p>
+</div></div></section>
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Sobre cerrado con un sello de cera junto a una hoja con números escritos a mano y una lupa" class="quem-img" height="507" loading="lazy" src="../assets/quem-historia.jpg" width="760"/>
+<h3>Te gustan la historia y el misterio</h3>
+<p>Conociste la historia de la carta de Napoleón y quieres comprobar por tu cuenta cómo una persona y una IA lograron leerla.</p>
+<p class="usa">Usa: la demostración y el descifrador</p></article>
+<article class="pub"><img alt="Tableta sobre el escritorio del profesor en un salón de clases, con una cuadrícula de colores en la pantalla" class="quem-img" height="507" loading="lazy" src="../assets/quem-professor.jpg" width="760"/>
+<h3>Enseñas y quieres una clase práctica</h3>
+<p>En historia, matemáticas o informática, cada grupo cifra un mensaje y lo intercambia con otro grupo. El programa lo descifra y al final se mide cuánto acertó.</p>
+<p class="usa">Usa: el descifrador con los mensajes de la clase</p></article>
+<article class="pub"><img alt="Computadora portátil con una hoja de cálculo resaltada junto a una página de un contrato con fragmentos marcados" class="quem-img" height="507" loading="lazy" src="../assets/quem-trabalho.jpg" width="760"/>
+<h3>Usas IA en el trabajo</h3>
+<p>Le pides a la IA que resuma un documento, lea una hoja de cálculo o explique un texto difícil. Quieres acostumbrarte a revisar la respuesta antes de usarla.</p>
+<p class="usa">Usa: la instrucción y la lista de verificación</p></article>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner que muestra los pasos de Decifra com IA en seis tarjetas" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la instrucción a la lectura verificada en 5 pasos</h2>
+<p class="sub">Tú haces los pasos 1, 3 y 5. La IA y el programa hacen el resto.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Pega la instrucción en tu IA</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Abre Claude Code o Codex en una carpeta tuya y pega la instrucción que está más abajo, en «En la práctica».</p></div>
+<p class="porque"><span>Por qué</span> La IA lee el kit, explica con palabras sencillas qué hace y solo lo instala si le das permiso.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>La IA descarga el kit y muestra que funciona</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Descarga el kit en una carpeta tuya, ejecuta las pruebas y hace una demostración en la que cifra y luego descifra un mensaje de ejemplo.</p></div>
+<p class="porque"><span>Por qué</span> Puedes comprobar que funciona antes de confiar en el resultado.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Escribe un mensaje y mira cómo se convierte en números</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Escribe unas cinco o seis frases sobre cualquier tema.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Sustituye cada letra por un número de dos dígitos. Las letras más comunes pueden representarse con varios números, como en la carta de 1809.</p></div>
+<p class="porque"><span>Por qué</span> Como conoces el mensaje original, puedes contar cuántas letras acertó el programa.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>El programa descifra el mensaje en varias rondas</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Prueba cambios a gran velocidad. Cambia la letra que corresponde a un número, comprueba si el texto se parece más al portugués y repite el proceso decenas de miles de veces. Cada ronda parte de un punto distinto.</p></div>
+<p class="porque"><span>Por qué</span> Una sola ronda puede fallar. Si varias rondas llegan al mismo texto, tienes una prueba.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Lee el informe y decide</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Lee el texto que encontró el programa y fíjate en cuántas rondas llegaron a ese resultado. El informe indica si la lectura es ESTABLE, PARCIAL o INESTABLE.</p></div>
+<p class="porque"><span>Por qué</span> Con la prueba en pantalla, decides si confías en el resultado.</p>
+</article>
+</div>
+</div></section>
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 ideas</p>
+<h2>Las tres ideas que permitieron leer la carta de 1809</h2>
+<p class="sub">Cada animación usa un mensaje de práctica cifrado con el kit. Las mismas tres ideas aparecen en la historia de la carta y en el programa. Lo que se cuenta aquí sobre la carta de 1809 viene del video de INEMA sobre el caso. Lo encontrarás más abajo, en Videos.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan dc-chave" data-cena="4"><div class="ctl"><span>Empezar por lo que ya se sabe</span><button data-btn="" type="button">Pausar</button></div>
+<p class="dc-lbl">Los signos del mensaje</p>
+<div class="dc-fila">
+<span class="dc-c"><b>29</b><i>?</i></span><span class="dc-c"><b>63</b><i>?</i></span><span class="dc-c"><b>19</b><i>?</i></span><span class="dc-c"><b>85</b><i>?</i></span><span class="dc-c"><b>37</b><i class="dc-k" data-at="1">n</i></span><span class="dc-c"><b>84</b><i>?</i></span><span class="dc-c"><b>51</b><i>?</i></span><span class="dc-c"><b>14</b><i class="dc-k" data-at="1">o</i></span><span class="dc-c"><b>60</b><i>?</i></span><span class="dc-c"><b>14</b><i class="dc-k" data-at="1">o</i></span><span class="dc-c"><b>74</b><i class="dc-k" data-at="1">m</i></span><span class="dc-c"><b>14</b><i class="dc-k" data-at="1">o</i></span>
+</div>
+<p class="dc-nota" data-at="2">Las letras conocidas quedan fijas. La búsqueda solo trabaja con los signos marcados con «?».</p>
+<div class="dc-fila dc-fim" data-at="3"><span>a</span><span>r</span><span>e</span><span>u</span><span class="dc-p">n</span><span>i</span><span>a</span><span class="dc-p">o</span><span>c</span><span class="dc-p">o</span><span class="dc-p">m</span><span class="dc-p">o</span></div>
+<p class="dc-nota dc-ok" data-at="4">La búsqueda completó lo que faltaba en «a reunião como…».</p>
+</div>
+<div class="jl-txt">
+<p class="num">Idea 1</p>
+<h3>Clave parcial</h3>
+<p class="bom">Empezar por lo que ya se sabe.</p>
+<p>La clave de la carta de 1809 estaba incompleta. Un investigador francés había publicado 33 letras que permitían leer solo un tercio del texto. Hubo que descubrir los otros dos tercios desde cero. El kit funciona igual. Indicas las letras que ya conoces, esas letras quedan fijas y la búsqueda se ocupa del resto.</p>
+<p class="analogia"><b>Como en el día a día:</b> un crucigrama con algunas letras ya puestas. Cada letra correcta deja menos por adivinar.</p>
+<ul class="chips"><li>33 letras conocidas en la carta</li><li>un tercio del texto descifrado</li><li>letras fijas en el kit</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan dc-tent" data-cena="4"><div class="ctl"><span>Prueba y error rápidos</span><button data-btn="" type="button">Pausar</button></div>
+<p class="dc-lbl">Ronda en curso</p>
+<div class="dc-t" data-at="1"><span class="dc-n">intento 1</span><code>eseeseeesese</code><span class="dc-bar"><span style="width:18%"></span></span></div>
+<div class="dc-t" data-at="2"><span class="dc-n">intento 8.000</span><code>asoniaoconte</code><span class="dc-bar"><span style="width:46%"></span></span></div>
+<div class="dc-t" data-at="3"><span class="dc-n">intento 20.000</span><code>areuniaocomo</code><span class="dc-bar"><span style="width:92%"></span></span></div>
+<p class="dc-nota dc-ok" data-at="4">El puntaje sube cuando aparecen grupos de 4 letras frecuentes en portugués, como «ente», «para» y «como».</p>
+</div>
+<div class="jl-txt">
+<p class="num">Idea 2</p>
+<h3>Prueba y error rápidos</h3>
+<p class="bom">Cambia una letra, fíjate si el texto se parece más al portugués y repite.</p>
+<p>El nombre técnico es recocido simulado. Para descifrar la carta, la IA primero leyó la imagen línea por línea y separó los signos. Luego probó cambios sin parar y hasta descubrió que 29 signos eran palabras completas. En el kit, cada cambio recibe un puntaje según la frecuencia de los grupos de 4 letras en portugués. Al principio, el kit a veces acepta un cambio que baja el puntaje para evitar quedarse atascado en una mala lectura. Al final, solo acepta los mejores cambios.</p>
+<p class="analogia"><b>Como en el día a día:</b> afinar una guitarra de oído. Gira la clavija, escucha y ajusta de nuevo hasta dar con la nota.</p>
+<ul class="chips"><li>40 mil intentos por ronda</li><li>pocos segundos por ronda</li><li>puntaje según el uso real del portugués</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan dc-conf" data-cena="5"><div class="ctl"><span>Comprobar por otro camino</span><button data-btn="" type="button">Pausar</button></div>
+<p class="dc-lbl">4 rondas, 4 puntos de partida</p>
+<div class="dc-rods">
+<div class="dc-r" data-at="1"><b>Ronda 1</b><code>areuniaocom…</code><em class="dc-sim">igual</em></div>
+<div class="dc-r" data-at="2"><b>Ronda 2</b><code>areuniaocom…</code><em class="dc-sim">igual</em></div>
+<div class="dc-r dc-x" data-at="3"><b>Ronda 3</b><code>esoaiaeoter…</code><em class="dc-nao">distinta</em></div>
+<div class="dc-r" data-at="4"><b>Ronda 4</b><code>areuniaocom…</code><em class="dc-sim">igual</em></div>
+</div>
+<p class="dc-nota dc-ok" data-at="5">Si 3 de 4 rondas dan el mismo texto, la lectura es ESTABLE.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Idea 3</p>
+<h3>Comprobar la respuesta</h3>
+<p class="bom">Volver a intentarlo por otro camino y comparar.</p>
+<p>Las cifras de tropas descifradas coincidieron una por una con las de una carta que el propio Napoleón escribió el 16 de marzo de 1809. El programa volvió a ejecutarse sin consultar ningún texto de Napoleón y llegó a la misma lectura. En el kit, cada ronda empieza en un punto distinto. Si la mayoría llega al mismo texto, la lectura es estable. Si cada ronda da un texto distinto, el kit te avisa que dudes del resultado.</p>
+<p class="analogia"><b>Como en el día a día:</b> comprueba la cuenta del supermercado sumando de nuevo, de abajo hacia arriba. Si da el mismo total, puedes confiar en la cuenta.</p>
+<ul class="chips"><li>otra fuente que coincide</li><li>rondas independientes</li><li>ESTABLE, PARCIAL o INESTABLE</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Clave parcial</th><th>Prueba y error</th><th>Comprobar</th></tr></thead>
+<tbody>
+<tr><th>Para qué</th><td>empezar por lo que ya se sabe</td><td>encontrar las letras que faltan</td><td>saber si el resultado es confiable</td></tr>
+<tr><th>En la carta de 1809</th><td>33 letras publicadas, un tercio del texto</td><td>signos separados y cambios sucesivos. 29 signos eran palabras</td><td>cifras iguales a las de la carta del 16 de marzo de 1809</td></tr>
+<tr><th>En el kit</th><td>las letras que indicas quedan fijas</td><td>40 mil cambios por ronda, con un puntaje según el uso real del portugués</td><td>el informe compara 4 rondas</td></tr>
+<tr><th>Sin esa idea</th><td>la búsqueda empieza desde cero y tarda más</td><td>hay que adivinar las letras a mano, una por una</td><td>una lectura que suena bien puede estar equivocada</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿La IA leyó la carta por su cuenta?</h3>
+<p class="sub">No. El trabajo lo dirigió Carter Church, ingeniero de inteligencia artificial de SentinelOne, una empresa de seguridad digital. Cuenta que nunca había descifrado un código. Usó el GPT-6 Astra de OpenAI y empezó solo con la imagen de la carta.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que hizo la persona</h3>
+<ul class="lista sim">
+<li><div><strong>Decidió cómo empezar</strong><span>usó la clave parcial que ya existía y eligió qué probar.</span></div></li>
+<li><div><strong>Verificó el resultado</strong><span>comparó las cifras que obtuvo con las de la carta de Napoleón del 16 de marzo.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que hizo la IA</h3>
+<ul class="lista sim">
+<li><div><strong>Leyó la imagen línea por línea</strong><span>e identificó cerca de 1.300 signos, con 155 símbolos distintos.</span></div></li>
+<li><div><strong>Probó sustituciones a gran velocidad</strong><span>durante unas seis horas.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el GPS calcula la ruta en segundos, pero quien maneja elige el destino y se fija en las señales.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Cómo sabes si la lectura es correcta?</h3>
+<p class="sub">Puedes verificarla con una fuente independiente. Eso permitió confirmar la lectura de la carta. El kit también verifica la lectura de tu mensaje con su informe.</p>
+<div class="duas">
+<div class="bloco">
+<h3>En la carta de 1809</h3>
+<p>El texto era un informe militar. Mencionaba cuarenta mil bávaros en Múnich, treinta mil polacos cerca de Cracovia y ochenta mil franceses en Bayreuth. Las cifras coincidían con las de la carta del propio Napoleón. La lectura también reveló que la carta, catalogada como de 1807, era de marzo de 1809, dos semanas antes de que Austria invadiera Baviera.</p>
+</div>
+<div class="bloco">
+<h3>En el kit</h3>
+<p>En la demostración ya conoces el mensaje, así que puedes ver el porcentaje de aciertos. Con un texto cifrado real, el informe muestra cuántas rondas independientes dieron el mismo texto.</p>
+<p class="medido">Con menos de unos 300 signos, la lectura suele fallar y el kit te avisa.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> lo que cuenta un testigo coincide con lo que grabó la cámara de seguridad. Son dos versiones independientes que se respaldan entre sí.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿El kit lee la carta de Napoleón?</h3>
+<p class="sub">No. Te muestra el método con un mensaje tuyo para que puedas entenderlo y verificar el resultado. Para leer la carta hubo que interpretar una imagen borrosa y símbolos que representaban palabras enteras. El kit no hace eso.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que hace</h3>
+<ul class="lista sim">
+<li><div><strong>Descifra textos en portugués con cifra de sustitución</strong><span>cada signo representa una letra, aunque varios signos pueden representar la misma letra.</span></div></li>
+<li><div><strong>Usa las letras que ya conoces</strong><span>y muestra si la lectura es estable.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que no hace</h3>
+<ul class="lista">
+<li><div><strong>Leer fotos o textos escritos a mano</strong><span>los signos se escriben con el teclado, separados por espacios.</span></div></li>
+<li><div><strong>Averiguar contraseñas o abrir archivos protegidos</strong><span>la criptografía actual funciona de otro modo. El kit se centra en cifras de cartas antiguas y pasatiempos.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> con un simulador de vuelo puedes aprender a pilotar sin subirte a un avión. Con el kit aprendes el método sin necesitar la carta original.</p>
+</div>
+</div></section>
+
+
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<p class="sub">Probado en Linux con Python 3.12 el 21 de diciembre de 2026.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una computadora con Python 3.8 o una versión más reciente.</strong><span>Python es el lenguaje en el que se escribió el kit. Casi siempre ya viene instalado en Linux y Mac. En Windows, puede que tengas que instalarlo. Tu IA puede hacerlo si le das permiso.</span></div></li>
+<li><div><strong>Claude Code o Codex para usar el kit más fácilmente.</strong><span>Son herramientas de IA que pueden modificar archivos y ejecutar programas en tu computadora. Siempre te piden permiso y usan tu suscripción.</span></div></li>
+<li><div><strong>Nada más.</strong><span>Para descifrar no necesitas internet, una cuenta ni un servicio de pago. El kit es gratis.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Leer cualquier cifra.</strong><span>Solo lee cifras de sustitución en portugués. Si la cifra es de otro tipo, la lectura sale como INESTABLE.</span></div></li>
+<li><div><strong>Acertar con poco texto.</strong><span>Con menos de unos 300 símbolos, la lectura suele fallar, sobre todo si hay varios símbolos por letra.</span></div></li>
+<li><div><strong>Que la lectura sea correcta.</strong><span>Te muestra la lectura más probable y te indica si los intentos coinciden. Te toca comprobar si el texto tiene sentido.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta tuya.</p></li>
+<li><p>Pega la instrucción. La IA lee el kit y te explica con palabras sencillas qué hace y qué no hace.</p></li>
+<li><p>Di que sí. La IA ejecuta la demostración, cifra un mensaje tuyo, lo descifra y te muestra cuántas letras acertó.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. No hace falta que lo entiendas. Solo cópialo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHECKLIST.md y el decifra.py). Explícame con palabras sencillas qué hace y qué no hace. No instales ni cambies nada hasta que te diga que sí. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que se completaron con éxito. Luego ejecuta la demostración y explícame el informe. Después, pídeme un mensaje de unas cinco frases. Cífralo con el kit, descífralo y muéstrame cuántas letras acertaste y cuántas rondas dieron el mismo texto. Por último, la próxima vez que te pida leer un documento difícil, usa el CHECKLIST.md conmigo. Muéstrame de dónde salió cada respuesta y cómo puedo comprobarla.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona, sin instalar nada?</h3><p class="mut">Las tres animaciones de <a href="#jeitos">Las 3 ideas</a> muestran el método completo. El video cuenta la historia de la carta.</p></div>
+<div class="bloco"><h3>¿Dónde lo puedes descargar?</h3><p class="mut">No hay instalador. El kit trae un archivo de Python y una tabla del portugués. La IA descarga todo desde el repositorio público del kit en <a href="https://github.com/inematds/decifra-com-ia" target="_blank" rel="noopener">github.com/inematds/decifra-com-ia</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/decifra-com-ia/blob/main/README.es.md" target="_blank" rel="noopener">README</a>, la página de instrucciones del kit. Si quieres armar el kit desde cero, consulta el <a href="https://github.com/inematds/decifra-com-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">manual</a>, que te guía paso a paso.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Verificado en las pruebas del kit</h2>
+<div class="numeros">
+<div class="numero"><b>11 de 11</b><span>pruebas automatizadas superadas el 21 de diciembre de 2026: cifrado simple, cifrado con más símbolos que letras, letras fijas, texto corto que no engaña, rondas que coinciden y la demostración.</span></div>
+<div class="numero"><b>98%</b><span>de las letras correctas en la demostración: un mensaje de 284 símbolos, con 22 símbolos distintos y dos números por cada letra frecuente.</span></div>
+<div class="numero"><b>100%</b><span>de las letras correctas en un mensaje de 563 letras cifrado con 31 símbolos distintos (más símbolos que letras del alfabeto).</span></div>
+<div class="numero"><b>~230</b><span>letras con cuatro números por cada letra frecuente. En este caso, el kit no pudo leer el mensaje. Por eso avisa cuando hay poco texto.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Mediciones realizadas en una computadora con Linux el 21 de diciembre de 2026. Las pruebas están en la carpeta tests del kit.</p>
+</div></section>
+
+
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pegas la instrucción en tu IA y respondes en portugués. La IA ejecuta los comandos y siempre te pide permiso antes.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratuito y abierto. Para descifrar no necesitas internet ni servicios de pago. Si usas la IA para ejecutar el programa, funciona con tu suscripción a Claude o Codex.</p></details>
+<details><summary>¿Sirve para averiguar contraseñas, desbloquear celulares o abrir archivos protegidos?</summary><p>No. Las protecciones actuales usan otro tipo de matemáticas. El kit trabaja con cifras de sustitución, como las de las cartas antiguas y los pasatiempos.</p></details>
+<details><summary>¿Funciona en inglés o en francés?</summary><p>La tabla que viene con el kit es para el portugués. Para usar otro idioma, necesitas crear una tabla a partir de textos en ese idioma. El README te muestra cómo.</p></details>
+<details><summary>¿Por qué a veces aparece INESTABLE?</summary><p>Porque el texto es muy corto, la cifra es de otro tipo o el texto está en otro idioma. Suele ayudar tener más texto, hacer más intentos o conocer algunas letras de antemano.</p></details>
+<details><summary>¿Se puede usar en clase?</summary><p>Sí. Cada grupo escribe un mensaje, lo cifra y lo intercambia con otro grupo. Luego intenta leer el mensaje que recibió. Al final, el programa lo descifra y muestra cuánto acertó el grupo. Así practican lógica, aprenden historia y comprueban sus respuestas.</p></details>
+</div>
+</div></div></section>
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué documento le darías hoy a una IA y cómo verificarías su respuesta?</h2>
+<p>Decifra com IA es gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/decifra-com-ia/blob/main/CHECKLIST.md" target="_blank" rel="noopener">Lista de verificación</a><a href="https://github.com/inematds/decifra-com-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a><a href="https://github.com/inematds/decifra-com-ia" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Decifra com IA · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/decifra-com-ia" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='decifra-com-ia-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
