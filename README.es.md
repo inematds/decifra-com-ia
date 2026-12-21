@@ -52,17 +52,19 @@ cd decifra-com-ia
 ### Usar
 
 ```bash
-python3 decifra.py demo                         # cifra um recado de exemplo e decifra de volta, com o acerto
-python3 decifra.py demo --homofonos 3           # letras comuns com até 3 números cada (mais difícil)
+python3 decifra.py demo                         # cifra un mensaje de ejemplo y lo descifra de vuelta, mostrando el acierto
+python3 decifra.py demo --homofonos 3           # letras comunes con hasta 3 números cada una (más difícil)
 python3 decifra.py cifrar recado.txt --homofonos 2 --chave-saida chave.txt > cifra.txt
-python3 decifra.py decifrar cifra.txt           # 4 rodadas independentes + relatório
-python3 decifra.py decifrar cifra.txt --chave "39=o,85=a"   # letras que você já sabe ficam presas
+python3 decifra.py decifrar cifra.txt           # 4 rondas independientes + informe
+python3 decifra.py decifrar cifra.txt --chave "39=o,85=a"   # las letras que ya conoces quedan fijas
 python3 decifra.py decifrar cifra.txt --passos 100000 --rodadas 6 --json
 ```
 
 El archivo cifrado es un archivo de texto con signos (números, letras o símbolos) separados por espacios o saltos de línea. La opción `--simples` trata cada signo como una letra distinta (cifrado simple). Si omites esa opción, varios signos pueden representar la misma letra (cifrado homofónico, como el de 1809).
 
 Esta es la salida real del ejemplo de la carpeta `exemplos/` (347 signos, 2 números para las letras más comunes):
+
+El programa muestra el informe en portugués: ESTÁVEL = estable, PARCIAL = parcial, INSTÁVEL = inestable. El kit trae solo la tabla del portugués, así que el mensaje de práctica debe estar en portugués (ver "Otro idioma" para crear la tabla del tuyo).
 
 ```text
 Leitura mais provável:

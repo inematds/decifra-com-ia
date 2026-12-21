@@ -278,7 +278,7 @@
   .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
   .q-img img{display:block;width:100%;height:100%;object-fit:cover}
   .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
-
+.gv{--gv-a:var(--amb,var(--fill,#FACC15));--gv-l:var(--line,#272730);--gv-c:var(--card,#16161e);--gv-m:var(--mut,#9a9aa6);margin-top:22px}.gv-grp+.gv-grp{margin-top:44px;padding-top:30px;border-top:1px solid var(--gv-l)}.gv h3{font-family:inherit;font-size:1.15rem;font-weight:700;margin:0 0 16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gv h3:before{content:"";width:4px;height:1em;border-radius:2px;background:var(--gv-a);align-self:center}.gv-n{font-size:.8rem;font-weight:500;color:var(--gv-m)}.gv-ex{display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;max-width:1100px}.gv-ex.gv-1{grid-template-columns:minmax(0,860px)}.gv-o{font-size:.75rem;color:var(--gv-m);font-weight:400;margin-left:6px}.gv-g{display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.gv-g.gv-s{grid-template-columns:repeat(auto-fill,minmax(150px,190px))}.gv-c{margin:0;min-width:0}.gv-v{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--gv-l);border-radius:14px;overflow:hidden;background:#000;cursor:pointer;padding:0}.gv-s .gv-v{aspect-ratio:9/16}.gv-ex>.gv-c:first-child .gv-v{border-radius:16px}.gv-v img{width:100%;height:100%;object-fit:cover;display:block}.gv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.gv-p{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--gv-a);box-shadow:0 3px 14px rgba(0,0,0,.55);transition:transform .15s}.gv-v:hover .gv-p{transform:scale(1.1)}.gv-ex>.gv-c:first-child .gv-p{width:56px;height:56px;left:14px;bottom:14px}.gv-p:after{content:"";position:absolute;left:16px;top:12px;border-left:14px solid #0c0c10;border-top:9px solid transparent;border-bottom:9px solid transparent}.gv-ex>.gv-c:first-child .gv-p:after{left:22px;top:17px;border-left-width:17px;border-top-width:11px;border-bottom-width:11px}.gv-t{margin:8px 2px 0;font-size:.88rem;line-height:1.35;color:var(--txt,#e9e9ee)}.gv-ex>.gv-c:first-child .gv-t{font-size:1rem}.gv-r{display:flex;gap:12px;align-items:center;border:1px solid var(--gv-l);border-radius:12px;background:var(--gv-c);padding:8px;text-decoration:none;color:inherit}.gv-r img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.gv-r span{font-size:.9rem;line-height:1.35}@media(max-width:700px){.gv-ex{grid-template-columns:1fr}.gv-grp+.gv-grp{margin-top:34px;padding-top:24px}}@media(max-width:600px){.gv-g.gv-s{grid-template-columns:1fr 1fr}.gv-t{font-size:.82rem}.gv-r img{width:96px}}
 /* só as cenas deste guia */
 .dc-lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:6px 0 8px}
 .dc-fila{display:flex;flex-wrap:wrap;gap:6px}
@@ -351,6 +351,8 @@
 
 <main>
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">In one sentence</p>
 <p class="frase"><strong>You want to understand how the AI read a letter that went unread for 217 years, and how to check its answer before you trust it.</strong> This free kit gives you three things:</p>
@@ -368,13 +370,15 @@
 
 
 
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Who it is for</p>
 <h2>It’s for you if…</h2>
 <div class="publicos">
 <article class="pub"><img alt="A wax-sealed envelope beside a sheet of handwritten numbers and a magnifying glass" class="quem-img" height="507" loading="lazy" src="../assets/quem-historia.jpg" width="760"/>
 <h3>You like history and mysteries</h3>
-<p>You heard the story of Napoleão’s letter and want to see for yourself how a person and an AI each figured out what it said.</p>
+<p>You heard the story of Napoleon’s letter and want to see for yourself how a person and an AI each figured out what it said.</p>
 <p class="usa">Use the demo and the decoder</p></article>
 <article class="pub"><img alt="A tablet on the teacher’s desk in a classroom, with a colorful grid on the screen" class="quem-img" height="507" loading="lazy" src="../assets/quem-professor.jpg" width="760"/>
 <h3>You teach and want a hands-on lesson</h3>
@@ -389,43 +393,43 @@
 
 
 
+
+
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Banner showing the steps of Decifra com IA on six cards" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">How it works</p>
 <h2>From prompt to verified reading in 5 steps</h2>
-<p class="sub">You handle steps 1, 3, and 5. The AI and the program do the rest.</p>
+<p class="sub">You do steps 1, 3, and 5. The AI and the program do the rest.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>You paste the prompt into your AI</h3></header>
-<div class="quem"><span class="tag">You</span><p>Open Claude Code or Codex in a folder of your choice and paste the ready-to-use prompt from the In practice section below.</p></div>
-<p class="porque"><span>Why</span> The AI reads the kit, explains what it does in plain language, and installs it only after you say yes.</p>
+<div class="quem"><span class="tag">You</span><p>Open Claude Code or Codex in a folder of your choice. Paste the prompt from the In practice section below.</p></div>
+<p class="porque"><span>Why</span> The AI reads through the kit and explains what it does in plain English. It waits for your approval before installing it.</p>
 </article>
 <article class="passo">
 <header><span class="n">2</span><h3>The AI downloads the kit and shows you it works</h3></header>
-<div class="quem"><span class="tag ia">The AI</span><p>It downloads the kit to a folder of your choice and runs the tests and the demo. The demo encrypts a sample message and then decrypts it.</p></div>
-<p class="porque"><span>Why</span> You see it get the right answer before you rely on it.</p>
+<div class="quem"><span class="tag ia">The AI</span><p>It downloads the kit to a folder of your choice and runs the tests. Then it runs the demo, which encrypts and decrypts a sample message.</p></div>
+<p class="porque"><span>Why</span> You see it work before you rely on it.</p>
 </article>
 <article class="passo">
-<header><span class="n">3</span><h3>You write a message, and it turns into numbers</h3></header>
-<div class="quem"><span class="tag">You</span><p>Write about five or six sentences on any topic.</p></div>
-<div class="quem"><span class="tag prog">The program</span><p>It replaces each letter with a two-digit number. The most common letters can be represented by several numbers, as in the letter from 1809.</p></div>
+<header><span class="n">3</span><h3>You write a message and it turns into numbers</h3></header>
+<div class="quem"><span class="tag">You</span><p>Write about five or six sentences in Portuguese on any topic. The table in the kit is designed for Portuguese.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>It replaces each letter with a two-digit number. The most common letters can each use several different numbers, as in the letter from 1809.</p></div>
 <p class="porque"><span>Why</span> Since you know the original message, you can count how many letters the program got right.</p>
 </article>
 <article class="passo">
-<header><span class="n">4</span><h3>The program decrypts the message in several rounds</h3></header>
-<div class="quem"><span class="tag prog">The program</span><p>It uses quick trial and error. It changes the letter assigned to one number, checks whether the text reads more like Portuguese, and repeats tens of thousands of times. Each round starts from a different point.</p></div>
+<header><span class="n">4</span><h3>The program decrypts the message over several rounds</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It uses fast trial and error. It changes the letter assigned to a number, checks whether the result looks more like Portuguese, and repeats this tens of thousands of times. Each round starts from a different point.</p></div>
 <p class="porque"><span>Why</span> A single round can get it wrong. When several rounds produce the same text, you have evidence that the reading is right.</p>
 </article>
 <article class="passo">
 <header><span class="n">5</span><h3>You read the report and decide</h3></header>
-<div class="quem"><span class="tag">You</span><p>Read the text the program found and see how many rounds produced it. The report labels the reading STABLE, PARTIAL, or UNSTABLE.</p></div>
-<p class="porque"><span>Why</span> The evidence is on the screen. You decide whether to trust the reading.</p>
+<div class="quem"><span class="tag">You</span><p>Read the text the program found and see how many rounds produced it. The report rates the reading as STABLE, PARTIAL, or UNSTABLE.</p></div>
+<p class="porque"><span>Why</span> The evidence is on the screen, and you decide whether to trust the result.</p>
 </article>
 </div>
 </div></section>
-
-
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">The 3 ideas</p>
@@ -502,6 +506,8 @@
 </div>
 </div></section>
 
+
+
 <section id="importantes"><div class="wrap">
 <p class="kicker">Important questions</p>
 <h2>Three questions before you trust the results</h2>
@@ -567,6 +573,8 @@
 
 
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
 <h2>What you need and what the kit can’t promise</h2>
@@ -593,27 +601,29 @@
 
 
 
+
+
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">In practice</p>
 <h2>To get started, paste this prompt into your AI</h2>
 <ol class="tres">
-<li><p>Open Claude Code or Codex in a folder of your own.</p></li>
-<li><p>Paste the prompt. The AI reads the kit and explains in plain language what it does and what it doesn't do.</p></li>
-<li><p>Say yes. The AI runs the demo, encrypts a message you wrote, decrypts it, and shows how much it got right.</p></li>
+<li><p>Open Claude Code or Codex in a folder of your choice.</p></li>
+<li><p>Paste the prompt. The AI reads through the kit and explains what it does and where its limits are, in plain language.</p></li>
+<li><p>Say yes. The AI runs the demo, encrypts a message you provide, decrypts it, and shows how much it got right.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>This prompt is for the AI. Just copy it.</p>
+<p>This prompt is for the AI. All you need to do is copy it.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the https://github.com/inematds/decifra-com-ia repository (the README, CHECKLIST.md, and decifra.py). Explain in plain language what the kit does and what it doesn't do. Wait for me to say yes before you install or change anything. Once I say yes, download the kit into a folder of mine, run the tests, and show me that they passed. Then run the demo and explain the report. Next, ask me for a message about five sentences long. Use the kit to encrypt and decrypt it. Show me how many letters it got right and how many rounds produced the same text. Finally, the next time I ask you to read a difficult document, walk me through CHECKLIST.md. Show me where each answer came from and how I can check it myself.</pre>
+<pre id="pedidoTxt">Read the https://github.com/inematds/decifra-com-ia repository, including the README, CHECKLIST.md, and decifra.py. Explain in plain language what the kit does and where its limits are. Wait for me to say yes before installing or changing anything. Once I say yes, download the kit into a folder of mine, run the tests, and show me that they passed. Then run the demo and explain the report. Next, ask me for a message in Portuguese that’s about five sentences long, since the kit only includes a table for Portuguese. Use the kit to encrypt and decrypt the message. Show me how many letters it got right and how many runs produced the same text. Finally, the next time I ask you to read a difficult document, go through CHECKLIST.md with me. Show me where each answer came from and how I can check it.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Want to see how it works without installing anything?</h3><p class="mut">The three animations in <a href="#jeitos">The 3 ideas</a> show the whole method, and the video tells the story of the letter.</p></div>
-<div class="bloco"><h3>Where can I download it?</h3><p class="mut">The kit comes as a Python file and a table for Portuguese, so there's nothing to install. The AI downloads both files from the kit's public GitHub repository at <a href="https://github.com/inematds/decifra-com-ia" target="_blank" rel="noopener">github.com/inematds/decifra-com-ia</a>.</p></div>
-<div class="bloco"><h3>Are you technical?</h3><p class="mut">The <a href="https://github.com/inematds/decifra-com-ia/blob/main/README.en.md" target="_blank" rel="noopener">README</a> has the commands and files you need to use the kit. To build it from scratch, follow the step-by-step <a href="https://github.com/inematds/decifra-com-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+<div class="bloco"><h3>Just want to see how it works without installing anything?</h3><p class="mut">The three animations in <a href="#jeitos">The 3 ideas</a> show how the whole method works. The video tells the story behind the letter.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit comes as a Python file and a table for Portuguese, with no installer needed. The AI downloads everything from the kit’s public GitHub repository at <a href="https://github.com/inematds/decifra-com-ia" target="_blank" rel="noopener">github.com/inematds/decifra-com-ia</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You’ll find the commands and files in the <a href="https://github.com/inematds/decifra-com-ia/blob/main/README.en.md" target="_blank" rel="noopener">README</a>, the kit’s instructions page. To build the kit from scratch, follow the step-by-step <a href="https://github.com/inematds/decifra-com-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (in Portuguese).</p></div>
 </div>
 </div></div></section>
 
@@ -623,8 +633,10 @@
 
 
 
+
+
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
-<style>.gv{--gv-a:var(--amb,var(--fill,#FACC15));--gv-l:var(--line,#272730);--gv-c:var(--card,#16161e);--gv-m:var(--mut,#9a9aa6);margin-top:22px}.gv-grp+.gv-grp{margin-top:44px;padding-top:30px;border-top:1px solid var(--gv-l)}.gv h3{font-family:inherit;font-size:1.15rem;font-weight:700;margin:0 0 16px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gv h3:before{content:"";width:4px;height:1em;border-radius:2px;background:var(--gv-a);align-self:center}.gv-n{font-size:.8rem;font-weight:500;color:var(--gv-m)}.gv-ex{display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;max-width:1100px}.gv-ex.gv-1{grid-template-columns:minmax(0,860px)}.gv-o{font-size:.75rem;color:var(--gv-m);font-weight:400;margin-left:6px}.gv-g{display:grid;gap:18px 14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.gv-g.gv-s{grid-template-columns:repeat(auto-fill,minmax(150px,190px))}.gv-c{margin:0;min-width:0}.gv-v{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--gv-l);border-radius:14px;overflow:hidden;background:#000;cursor:pointer;padding:0}.gv-s .gv-v{aspect-ratio:9/16}.gv-ex>.gv-c:first-child .gv-v{border-radius:16px}.gv-v img{width:100%;height:100%;object-fit:cover;display:block}.gv-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.gv-p{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--gv-a);box-shadow:0 3px 14px rgba(0,0,0,.55);transition:transform .15s}.gv-v:hover .gv-p{transform:scale(1.1)}.gv-ex>.gv-c:first-child .gv-p{width:56px;height:56px;left:14px;bottom:14px}.gv-p:after{content:"";position:absolute;left:16px;top:12px;border-left:14px solid #0c0c10;border-top:9px solid transparent;border-bottom:9px solid transparent}.gv-ex>.gv-c:first-child .gv-p:after{left:22px;top:17px;border-left-width:17px;border-top-width:11px;border-bottom-width:11px}.gv-t{margin:8px 2px 0;font-size:.88rem;line-height:1.35;color:var(--txt,#e9e9ee)}.gv-ex>.gv-c:first-child .gv-t{font-size:1rem}.gv-r{display:flex;gap:12px;align-items:center;border:1px solid var(--gv-l);border-radius:12px;background:var(--gv-c);padding:8px;text-decoration:none;color:inherit}.gv-r img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.gv-r span{font-size:.9rem;line-height:1.35}@media(max-width:700px){.gv-ex{grid-template-columns:1fr}.gv-grp+.gv-grp{margin-top:34px;padding-top:24px}}@media(max-width:600px){.gv-g.gv-s{grid-template-columns:1fr 1fr}.gv-t{font-size:.82rem}.gv-r img{width:96px}}</style><div class="gv"><div class="gv-grp"><h3>Project Shorts<span class="gv-n">1</span><span class="gv-o">(in Portuguese)</span></h3><div class="gv-g gv-s"><div class="gv-c"><button type="button" class="gv-v" data-id="HMcj44uK7-A" aria-label="Watch: A IA leu em 6 horas a carta secreta de Napoleão que ficou 217 anos sem ser lida"><img src="https://i.ytimg.com/vi/HMcj44uK7-A/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HMcj44uK7-A/hqdefault.jpg'"><span class="gv-p"></span></button><p class="gv-t">A IA leu em 6 horas a carta secreta de Napoleão que ficou 217 anos sem ser lida</p></div></div></div></div><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".gv-v");if(!b||b.dataset.on)return;b.dataset.on=1;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label")||"";b.appendChild(f);});</script>
+<div class="gv"><div class="gv-grp"><h3>Project Shorts<span class="gv-n">1</span><span class="gv-o">(in Portuguese)</span></h3><div class="gv-g gv-s"><div class="gv-c"><button type="button" class="gv-v" data-id="HMcj44uK7-A" aria-label="Watch: A IA leu em 6 horas a carta secreta de Napoleão que ficou 217 anos sem ser lida"><img src="https://i.ytimg.com/vi/HMcj44uK7-A/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HMcj44uK7-A/hqdefault.jpg'"><span class="gv-p"></span></button><p class="gv-t">A IA leu em 6 horas a carta secreta de Napoleão que ficou 217 anos sem ser lida</p></div></div></div></div><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".gv-v");if(!b||b.dataset.on)return;b.dataset.on=1;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.id+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=b.getAttribute("aria-label")||"";b.appendChild(f);});</script>
 <!-- VIDEOS:FIM -->
 </div></section>
 
@@ -644,26 +656,26 @@
 
 
 
+
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Questions</p>
 <h2>Questions before you get started</h2>
 <div class="faq">
-<details><summary>Do I need to know how to code?</summary><p>No. Paste the prompt into your AI and reply in Portuguese. The AI runs the commands and always asks for permission first.</p></details>
-<details><summary>Does it cost anything?</summary><p>The kit is free and open. Decoding works offline and requires no paid services. If you have the AI run the kit, it uses your Claude or Codex subscription.</p></details>
+<details><summary>Do I need to know how to code?</summary><p>No. You paste the prompt into your AI and answer in your own words. The AI runs the commands and always asks for permission first.</p></details>
+<details><summary>Does it cost anything?</summary><p>The kit is free and open. Decoding works offline and requires no paid service. If you use the AI to run the kit, it uses your Claude or Codex subscription.</p></details>
 <details><summary>Can it crack a password or unlock a phone or protected file?</summary><p>No. Modern security uses different math. The kit works with substitution ciphers like the ones found in old letters and puzzles.</p></details>
-<details><summary>Does it work in English or French?</summary><p>The kit comes with a table for Portuguese. To use another language, you need to build a new table from texts in that language. The README shows you how.</p></details>
-<details><summary>Why does it sometimes say UNSTABLE?</summary><p>The text may be too short, or it may use a different type of cipher or a different language. More text, more tries, or a few letters you already know usually help.</p></details>
-<details><summary>Can I use it in class?</summary><p>Yes. Each group writes a message, encodes it, and swaps it with another group. The groups try to read each other's messages. Then the program decodes them and shows how much each group got right. It's a lesson in history, logic, and how to check an answer.</p></details>
+<details><summary>Does it work in English or French?</summary><p>The kit comes with a table for Portuguese. For another language, you’ll need to build a new table using texts in that language. The README shows you how.</p></details>
+<details><summary>Why does it sometimes say UNSTABLE?</summary><p>The text may be too short, in another language, or encoded with a different kind of cipher. More text, more tries, or a few letters you already know usually help.</p></details>
+<details><summary>Can I use it in class?</summary><p>Yes. Each group writes a message, encodes it, and swaps it with another group. Each group tries to read the message it gets. Then the program decodes it and shows how much the group got right. It’s a lesson in history, logic, and checking your answers.</p></details>
 </div>
 </div></div></section>
 
-
-
 <section class="fecho"><div class="wrap">
-<h2>What document would you give an AI today, and how would you check its answer?</h2>
+<h2>What document would you show an AI today, and how would you check its answer?</h2>
 <p>Decifra com IA is free to use online at inema.club.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
-<p class="tresv"><a href="https://github.com/inematds/decifra-com-ia/blob/main/CHECKLIST.md" target="_blank" rel="noopener">Checklist for reviewing answers</a><a href="https://github.com/inematds/decifra-com-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/decifra-com-ia" target="_blank" rel="noopener">The kit on GitHub</a></p>
+<p class="tresv"><a href="https://github.com/inematds/decifra-com-ia/blob/main/CHECKLIST.md" target="_blank" rel="noopener">Checklist for reviewing answers (in Portuguese)</a><a href="https://github.com/inematds/decifra-com-ia/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook) (in Portuguese)</a><a href="https://github.com/inematds/decifra-com-ia" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
 
 </main>

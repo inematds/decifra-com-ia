@@ -40,7 +40,7 @@ Read the repository at https://github.com/inematds/decifra-com-ia (the README, C
 ### Prerequisites
 
 - Python 3.8+ (standard library only, no dependencies).
-- Tested on Linux with Python 3.12 on 21/12/2026.
+- Tested on Linux with Python 3.12 on December 21, 2026.
 
 ### Download
 
@@ -52,11 +52,11 @@ cd decifra-com-ia
 ### Usage
 
 ```bash
-python3 decifra.py demo                         # cifra um recado de exemplo e decifra de volta, com o acerto
-python3 decifra.py demo --homofonos 3           # letras comuns com até 3 números cada (mais difícil)
+python3 decifra.py demo                         # encrypts a sample message and decrypts it back, showing the accuracy
+python3 decifra.py demo --homofonos 3           # common letters with up to 3 numbers each (harder)
 python3 decifra.py cifrar recado.txt --homofonos 2 --chave-saida chave.txt > cifra.txt
-python3 decifra.py decifrar cifra.txt           # 4 rodadas independentes + relatório
-python3 decifra.py decifrar cifra.txt --chave "39=o,85=a"   # letras que você já sabe ficam presas
+python3 decifra.py decifrar cifra.txt           # 4 independent runs + report
+python3 decifra.py decifrar cifra.txt --chave "39=o,85=a"   # letters you already know stay locked
 python3 decifra.py decifrar cifra.txt --passos 100000 --rodadas 6 --json
 ```
 
@@ -64,6 +64,8 @@ The ciphertext file is plain text. Its tokens (numbers, letters, or symbols) are
 With `--simples`, every token maps to a different letter (simple substitution). With the default settings, several tokens can map to the same letter (homophonic substitution, as in the 1809 letter).
 
 Actual output using the example in `exemplos/` (347 symbols, 2 numbers for common letters):
+
+The program prints its report in Portuguese: ESTÁVEL = STABLE, PARCIAL = PARTIAL, INSTÁVEL = UNSTABLE. The kit ships only the Portuguese table, so the practice message must be in Portuguese (see "Using another language" to build a table for yours).
 
 ```text
 Leitura mais provável:
