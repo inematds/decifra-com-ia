@@ -39,6 +39,27 @@ Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHEC
 - Não garante a leitura: mostra a mais provável e se rodadas independentes concordam. Conferir o sentido é com você.
 - Com pouco texto (menos de 300 sinais) ele nunca diz ESTÁVEL: rodadas podem concordar numa leitura errada (medido: 233 sinais, 45% certo).
 
+## O que vem no kit
+
+Este kit serve para você ver, num recado seu, como o computador descobre as letras atrás dos sinais, e aprender a conferir a resposta da IA antes de acreditar. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Cifrador de recados](decifra.py)**: troca cada letra do seu recado por números; as letras comuns podem ganhar mais de um. Se você pedir, guarda a chave.
+- **[Decifrador](decifra.py)**: testa milhares de trocas de letras e mostra a leitura mais provável. Aceita letras que você já sabe.
+- **[Relatório de conferência](decifra.py)**: conta as rodadas com 95% ou mais das letras iguais às da melhor leitura e diz se ela é estável, parcial ou instável.
+- **[Demonstração pronta](decifra.py)**: cifra um texto de exemplo, decifra de volta e mostra a porcentagem de letras certas.
+- **[Checklist de conferência](CHECKLIST.md)**: mostra seis passos para perguntar melhor e conferir a resposta, e quando parar e chamar alguém.
+- **[Pedido pronto para documentos](CHECKLIST.md)**: pede à IA o trecho de onde saiu cada resposta, o que ela leu, o que deduziu e dois jeitos de conferir.
+
+**O que vem junto**
+
+- **[Recado de exemplo](exemplos/)**: traz o mesmo recado em três formas: texto original, versão em números e chave com a letra de cada número.
+- **[Tabela do português](dados/quadgramas-pt.json)**: guarda quantas vezes cada grupo de quatro letras apareceu em textos em português; o decifrador se guia por ela.
+- **[Gerador de tabela](ferramentas/gera_tabela.py)**: conta os grupos de quatro letras dos textos que você der e grava uma tabela nova no lugar da atual.
+- **[Testes automáticos](tests/test_decifra.py)**: confere em 12 testes se o programa cifra, decifra e trata texto curto como deveria.
+- **[Playbook](PLAYBOOK.md)**: ensina a construir o decifrador do zero, com as pastas, as funções, um pedido para a IA e o que testar.
+
 ---
 
 ## Instalação técnica

@@ -33,6 +33,27 @@ Read the repository at https://github.com/inematds/decifra-com-ia (the README, C
 - It can’t guarantee a correct reading. It shows the most likely reading and whether independent runs agree. You check whether the result makes sense.
 - With short texts (fewer than 300 symbols) it never says STABLE (ESTÁVEL): runs can agree on a wrong reading (measured: 233 symbols, 45% correct).
 
+## What’s in the kit
+
+This kit helps you see how a program works out which letters the signs in your own message stand for and learn how to check an AI answer before you trust it. Here’s what you get:
+
+**Main tools**
+
+- **[Message encryptor](decifra.py)**: replaces each letter in your message with a number. Common letters can each have more than one number. It saves the key if you ask.
+- **[Decoder](decifra.py)**: tries thousands of letter swaps and shows the most likely reading. You can enter letters you already know.
+- **[Verification report](decifra.py)**: counts how many rounds match at least 95% of the letters in the best reading and rates the result as STABLE, PARTIAL, or UNSTABLE.
+- **[Ready-to-run demo](decifra.py)**: encrypts a sample message, decrypts it, and shows what percentage of letters the decoder got right.
+- **[Verification checklist (in Portuguese)](CHECKLIST.md)**: gives you six steps for asking better questions and checking the answer, and tells you when to stop and ask someone for help.
+- **[Ready-to-use prompt for documents (in Portuguese)](CHECKLIST.md)**: asks the AI to show the passage behind each answer, explain what it read and what it inferred, and suggest two ways to check the answer.
+
+**What else is included**
+
+- **[Sample message](exemplos/)**: provides the original message, its version in numbers, and the key that shows which letter each number stands for.
+- **[Portuguese frequency table](dados/quadgramas-pt.json)**: records how often each group of four letters appeared in Portuguese texts. The decoder uses these counts to score its guesses.
+- **[Frequency table generator](ferramentas/gera_tabela.py)**: counts groups of four letters in the texts you provide and replaces the current table with a new one.
+- **[Automated tests](tests/test_decifra.py)**: runs 12 tests to check that the program encrypts and decrypts messages and handles short texts as expected.
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: shows you how to build the decoder from scratch, including how to organize the folders, which functions to write, what to ask the AI, and what to test.
+
 ---
 
 ## Technical setup

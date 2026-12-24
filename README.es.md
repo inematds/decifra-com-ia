@@ -33,6 +33,27 @@ Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHE
 - Una lectura garantizada. El kit muestra la más probable e indica si coinciden varias rondas independientes. A ti te toca verificar que el texto tenga sentido.
 - Una lectura confiable con poco texto: con menos de 300 signos nunca dice ESTABLE (ESTÁVEL), porque las rondas pueden coincidir en una lectura equivocada (medido: 233 signos, 45% de acierto).
 
+## Qué incluye el kit
+
+Este kit te ayuda a ver, con un mensaje tuyo, cómo el programa descubre qué letra representa cada signo y a aprender a verificar la respuesta de la IA antes de creerla. Para eso, recibes lo siguiente:
+
+**Las herramientas principales**
+
+- **[Cifrador de mensajes](decifra.py)**: cambia cada letra de tu mensaje por un número. Las letras más comunes pueden tener varios números posibles. Si se lo pides, guarda la clave.
+- **[Descifrador](decifra.py)**: prueba miles de cambios de letras y muestra la lectura más probable. Puedes indicar las letras que ya conoces.
+- **[Informe de verificación](decifra.py)**: cuenta cuántas rondas coinciden con la mejor lectura en el 95 % o más de las letras e indica si la lectura es estable, parcial o inestable.
+- **[Demostración lista para ejecutar](decifra.py)**: cifra un texto de ejemplo, vuelve a descifrarlo y muestra el porcentaje de letras que acertó.
+- **[Lista de verificación (en portugués)](CHECKLIST.md)**: muestra seis pasos para hacer mejores preguntas y verificar la respuesta, e indica cuándo conviene parar y pedir ayuda.
+- **[Instrucción para revisar documentos (en portugués)](CHECKLIST.md)**: le pide a la IA que cite el fragmento en el que se basa cada respuesta, que indique qué leyó y qué dedujo, y que proponga dos formas de verificar la respuesta.
+
+**Qué más incluye**
+
+- **[Mensaje de ejemplo](exemplos/)**: incluye el mismo mensaje en tres formas: el texto original, la versión en números y la clave que indica qué letra corresponde a cada número.
+- **[Tabla para el portugués](dados/quadgramas-pt.json)**: registra cuántas veces apareció cada grupo de cuatro letras en textos en portugués. El descifrador usa la tabla como referencia.
+- **[Generador de tablas](ferramentas/gera_tabela.py)**: cuenta los grupos de cuatro letras en los textos que le das y reemplaza la tabla actual por una nueva.
+- **[Pruebas automáticas](tests/test_decifra.py)**: comprueba con 12 pruebas que el programa cifra, descifra y procesa los textos cortos como se espera.
+- **[Playbook (en portugués)](PLAYBOOK.md)**: te enseña a construir el descifrador desde cero, con las carpetas, las funciones, una instrucción para la IA y qué debes probar.
+
 ---
 
 ## Instalación técnica

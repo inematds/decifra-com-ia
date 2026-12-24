@@ -322,7 +322,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Sections"><a href="#jeitos">3 ideas</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">3 ideas</a><a href="#importantes">Questions</a><a href="#kit">What’s in the kit</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
 </div></div>
 
@@ -352,7 +352,7 @@
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
-<p class="kicker">In one sentence</p>
+<p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You want to understand how the AI read a letter that went unread for 217 years, and how to check its answer before you trust it.</strong> This free kit gives you three things:</p>
 <ul class="tres-j">
 <li>the decoder: you write a message, it turns into numbers, and the program works out the original letters;</li>
@@ -594,6 +594,35 @@
 <li><div><strong>It works with one type of cipher.</strong><span>The kit only handles substitution ciphers for Portuguese text. Other types of ciphers get an UNSTABLE result.</span></div></li>
 <li><div><strong>Short texts are harder to decode.</strong><span>If the text has fewer than 300 characters, the kit never marks the result as STABLE. The report flags this because multiple rounds can agree on the wrong text.</span></div></li>
 <li><div><strong>You check whether the result makes sense.</strong><span>The kit shows the most likely result and tells you whether the rounds agree.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you see how a program works out which letters the signs in your own message stand for and learn how to check an AI answer before you trust it. You get everything in the list below. It’s free and runs on your computer with Python 3.8 or later. Your AI tool can help you use each part of the kit.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Main tools</h3>
+<ul class="lista sim">
+<li><div><strong>Message encryptor</strong><span>replaces each letter in your message with a number. Common letters can each have more than one number. It saves the key if you ask.</span></div></li>
+<li><div><strong>Decoder</strong><span>tries thousands of letter swaps and shows the most likely reading. You can enter letters you already know.</span></div></li>
+<li><div><strong>Verification report</strong><span>counts how many rounds match at least 95% of the letters in the best reading and rates the result as STABLE, PARTIAL, or UNSTABLE.</span></div></li>
+<li><div><strong>Ready-to-run demo</strong><span>encrypts a sample message, decrypts it, and shows what percentage of letters the decoder got right.</span></div></li>
+<li><div><strong>Verification checklist (in Portuguese)</strong><span>gives you six steps for asking better questions and checking the answer, and tells you when to stop and ask someone for help.</span></div></li>
+<li><div><strong>Ready-to-use prompt for documents (in Portuguese)</strong><span>asks the AI to show the passage behind each answer, explain what it read and what it inferred, and suggest two ways to check the answer.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What else is included</h3>
+<ul class="lista sim">
+<li><div><strong>Sample message</strong><span>provides the original message, its version in numbers, and the key that shows which letter each number stands for.</span></div></li>
+<li><div><strong>Portuguese frequency table</strong><span>records how often each group of four letters appeared in Portuguese texts. The decoder uses these counts to score its guesses.</span></div></li>
+<li><div><strong>Frequency table generator</strong><span>counts groups of four letters in the texts you provide and replaces the current table with a new one.</span></div></li>
+<li><div><strong>Automated tests</strong><span>runs 12 tests to check that the program encrypts and decrypts messages and handles short texts as expected.</span></div></li>
+<li><div><strong>Playbook (in Portuguese)</strong><span>shows you how to build the decoder from scratch, including how to organize the folders, which functions to write, what to ask the AI, and what to test.</span></div></li>
 </ul>
 </div>
 </div>
