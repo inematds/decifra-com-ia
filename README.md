@@ -39,6 +39,13 @@ Leia o repositório https://github.com/inematds/decifra-com-ia (o README, o CHEC
 - Não garante a leitura: mostra a mais provável e se rodadas independentes concordam. Conferir o sentido é com você.
 - Com pouco texto (menos de 300 sinais) ele nunca diz ESTÁVEL: rodadas podem concordar numa leitura errada (medido: 233 sinais, 45% certo).
 
+## Quanto custa
+
+O guia e o kit são grátis, e o decifrador roda no seu computador sem cobrar nada por uso. Só o jeito mais fácil, com o Claude Code ou o Codex, usa a sua assinatura e gasta o limite do plano. Confira o preço no site oficial. Quem digita os comandos não precisa de IA.
+
+- **🧠 IA:** Lê o kit, explica, instala com o seu sim e comenta o relatório. Também ajuda a ler documentos com o checklist. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Cifra o recado, testa as trocas de letras, compara as rodadas e mostra o relatório. Roda em Python, sem internet e sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você ver, num recado seu, como o computador descobre as letras atrás dos sinais, e aprender a conferir a resposta da IA antes de acreditar. Para isso, você recebe:

@@ -33,6 +33,13 @@ Read the repository at https://github.com/inematds/decifra-com-ia (the README, C
 - It can’t guarantee a correct reading. It shows the most likely reading and whether independent runs agree. You check whether the result makes sense.
 - With short texts (fewer than 300 symbols) it never says STABLE (ESTÁVEL): runs can agree on a wrong reading (measured: 233 symbols, 45% correct).
 
+## How much it costs
+
+The guide and the kit are free, and the decoder runs on your computer with no usage fees. Only the easiest setup, with Claude Code or Codex, uses your subscription and counts toward your plan's limit. Check the price on the official website. If you type the commands yourself, you don't need AI.
+
+- **🧠 AI:** Reads the kit, explains it, installs it with your permission, and comments on the report. It also helps you read documents with the checklist. All of this counts toward your plan's limit.
+- **⚙️ Software, no AI:** Encodes the message, tests the letter substitutions, compares the rounds, and shows the report. It runs in Python, with no internet connection and no AI usage.
+
 ## What’s in the kit
 
 This kit helps you see how a program works out which letters the signs in your own message stand for and learn how to check an AI answer before you trust it. Here’s what you get:

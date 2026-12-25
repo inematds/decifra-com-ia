@@ -33,6 +33,13 @@ Lee el repositorio https://github.com/inematds/decifra-com-ia (el README, el CHE
 - Una lectura garantizada. El kit muestra la más probable e indica si coinciden varias rondas independientes. A ti te toca verificar que el texto tenga sentido.
 - Una lectura confiable con poco texto: con menos de 300 signos nunca dice ESTABLE (ESTÁVEL), porque las rondas pueden coincidir en una lectura equivocada (medido: 233 signos, 45% de acierto).
 
+## Cuánto cuesta
+
+La guía y el kit son gratis, y el descifrador funciona en tu computadora sin cobrar nada por uso. Solo la forma más fácil, con Claude Code o Codex, usa tu suscripción y consume el límite de tu plan. Consulta el precio en el sitio oficial. Si escribes los comandos tú mismo, no necesitas IA.
+
+- **🧠 IA:** Lee el kit, lo explica, lo instala si le das permiso y comenta el informe. También ayuda a leer documentos con la lista de verificación. Todo eso consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** Cifra el mensaje, prueba los cambios de letras, compara los intentos y muestra el informe. Funciona en Python, sin internet y sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a ver, con un mensaje tuyo, cómo el programa descubre qué letra representa cada signo y a aprender a verificar la respuesta de la IA antes de creerla. Para eso, recibes lo siguiente:
